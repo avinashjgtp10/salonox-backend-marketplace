@@ -3,5 +3,10 @@ dist
 logs
 coverage
 .env
+.env.*
+!.env.*.example
 uploads/*
 !uploads/.gitkeep
+.env.dev
+.env.qa
+.env.prod

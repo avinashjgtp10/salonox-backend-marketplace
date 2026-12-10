@@ -4,9 +4,13 @@
   "private": true,
   "main": "dist/server.js",
   "scripts": {
-    "dev": "tsx watch src/server.ts",
+    "dev": "cross-env APP_ENV=dev tsx watch src/server.ts",
+    "dev:qa": "cross-env APP_ENV=qa tsx watch src/server.ts",
+    "start:dev": "cross-env APP_ENV=dev node dist/server.js",
+    "start:qa": "cross-env APP_ENV=qa node dist/server.js",
+    "start:prod": "cross-env APP_ENV=prod node dist/server.js",
     "build": "esbuild src/server.ts --bundle --platform=node --packages=external --outfile=dist/server.js",
-    "start": "node dist/server.js",
+    "start": "cross-env APP_ENV=prod node dist/server.js",
     "typecheck": "tsc --noEmit",
     "test": "jest",
     "migrate": "node-pg-migrate"
@@ -27,6 +31,7 @@
     "winston": "^3.13.0"
   },
   "devDependencies": {
+    "cross-env": "^7.0.3",
     "@types/cors": "^2.8.17",
     "@types/express": "^5.0.0",
     "@types/jest": "^29.5.12",
