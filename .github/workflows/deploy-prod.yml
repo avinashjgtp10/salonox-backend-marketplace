@@ -1,0 +1,39 @@
+name: Deploy Backend - PROD
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-prod
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: prod
+    env:
+      APP_ENV: prod
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Build
+        run: npm run build
+
+      - name: Build Docker image
+        run: docker build -t salonox-backend:prod-${{ github.sha }} .
+
+      # TODO: add the real deploy step (push image to registry, then SSH / ECS / etc.)
+      #   using secrets stored in the GitHub "prod" environment.
